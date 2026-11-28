@@ -16,11 +16,9 @@ import {
   Radio,
 } from "lucide-react";
 import { loadVault, saveVault, deleteVault, VaultRecord } from "@/lib/db";
-import { deriveAesKey, encryptRecord } from "@/lib/crypto";
 import { buildPayload } from "@/lib/qr";
 import { canNfc, writeNfcPayload } from "@/lib/nfc";
 import { QRDisplay } from "@/components/QRDisplay";
-import type { MedicalRecord } from "@/types";
 
 export default function VaultPage() {
   const [vault, setVault] = useState<VaultRecord | null>(null);
@@ -60,7 +58,7 @@ export default function VaultPage() {
         version: 1,
         patientPublicKey: vault.patientPublicKey,
         iv: vault.payload.iv, // reuse stored IV (ciphertext unchanged)
-        ciphertext: vault.payload.ciphertext,
+        ciphertext: vault.payload.ct, // Fix: Use 'ct' as defined in QRPayload
         nonce: crypto.randomUUID(), // changes the QR bytes without re-encrypting
       });
       const updated: VaultRecord = { ...vault, payload: newPayload };
