@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+ * Base layer
+ * ============================================================================= */
+@layer base {
+  :root {
+    --radius-card: 1.25rem;
+  }
+
+  * {
+    @apply border-ink-800;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-950 text-ink-100;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Focus ring — accessibility + medical context = must be visible */
+  :focus-visible {
+    @apply outline-none ring-2 ring-medical-400 ring-offset-2 ring-offset-ink-950;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-emergency-600/40 text-ink-50;
+  }
+
+  /* Scrollbar (WebKit) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-ink-800 hover:bg-ink-700;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Prevent iOS zoom on input focus */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* =============================================================================
+ * Component layer — reusable primitives
+ * ============================================================================= */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-ink-800/80 bg-ink-900/60 p-5 shadow-card backdrop-blur-sm;
+  }
+
+  .card-hero {
+    @apply rounded-3xl border border-emergency-900/50 bg-gradient-to-br from-ink-900/90 to-ink-950/90 p-6 shadow-glow;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-emergency-600 text-white shadow-glow hover:bg-emergency-500 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn bg-ink-800 text-ink-100 hover:bg-ink-700 active:scale-[0.98];
+  }
+
+  .btn-teal {
+    @apply btn bg-medical-600 text-white shadow-glow-teal hover:bg-medical-500 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-300 hover:bg-ink-800/60 hover:text-ink-100;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink-700 bg-ink-900/80 px-4 py-3 text-ink-100 placeholder:text-ink-500 transition-colors focus:border-medical-500 focus:outline-none;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .badge-emergency {
+    @apply badge bg-emergency-600/20 text-emergency-300 ring-1 ring-inset ring-emergency-600/40;
+  }
+
+  .badge-medical {
+    @apply badge bg-medical-600/20 text-medical-300 ring-1 ring-inset ring-medical-600/40;
+  }
+
+  .mono {
+    @apply font-mono text-xs tracking-tight;
+  }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-ink-800/70;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgba(148, 163, 184, 0.1),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+/* =============================================================================
+ * Utilities
+ * ============================================================================= */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* Scannable QR: never blur/smooth, always crisp */
+  .qr-crisp {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+}
